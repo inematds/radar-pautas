@@ -31,6 +31,34 @@ Open `~/projetos/output/radar-pautas/<data>/radar.html` in your browser.
 | `--sem-github` | exclude trending repositories |
 | `--dry` | print only |
 
+## How much it costs
+
+The guide and the kit are free, and the basic radar runs without AI and without an API key. Only the headline and hook suggestions, which are optional, require a subscription that includes Claude Code and use up your plan's limit. Check the price on the official site.
+
+- **🧠 AI:** Only with the --angulos option: Claude Code suggests a headline, why it matters, a hook, a format, and a keyword. It's one request per run, with all the stories together.
+- **⚙️ Software, no AI:** Python reads the sites, groups repeated stories, scores them, checks the links, and saves the page with the stories. None of this uses AI.
+- **🔌 External service:** It reads public news pages, with no key. The GitHub search is optional and uses your account through the gh program. The kit doesn't use a paid API.
+
+## What’s in the kit
+
+This kit helps you quickly decide what to cover today: it gathers artificial intelligence news and shows the hottest stories, with a link to the source. Here’s what you get:
+
+**What the radar does**
+
+- **[News reader](radar.py)**: reads 20 public sources at once and picks out what came out in the past 24 hours, or in the period you choose.
+- **[Trending GitHub projects](radar.py)**: finds AI projects created in the past 7 days that already have 300 stars or more. Requires GitHub CLI.
+- **[Grouper with scoring](radar.py)**: combines similar headlines into a single story and scores it by number of sources, freshness, and official origin.
+- **[Link check](radar.py)**: tests each story's link on the spot and leaves out any story with no working link.
+- **[Angle suggestion](radar.py)**: suggests a headline, hook (opening line), and format in Portuguese, if you ask. Uses Claude Code.
+- **[Daily report](radar.py)**: saves the stories to a page you can open in your browser, a text file, and a data file.
+- **[Repeated topic alert](radar.py)**: warns you if a story resembles something in your list of past productions, when that list exists where the program expects it.
+
+**What's included**
+
+- **[Source list](fontes.json)**: stores the sites that are read, each one's weight in the score, and the words that filter what counts as AI. You can edit it.
+- **[Instructions for your AI](SKILL.md)**: teaches Claude Code to run the radar, read the scores, and ask which stories you want to produce.
+- **[Daily schedule](systemd)**: runs the radar every day at 7:30 a.m. on a Linux computer. It comes turned off; you turn it on if you want.
+
 ## The process, from start to finish
 
 🧠 session with Nei · ⚙️ script/timer · 🤖 `claude -p` (subscription)

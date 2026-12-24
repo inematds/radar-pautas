@@ -107,7 +107,7 @@
   .phase .d span{color:var(--mut);font-size:.92rem}
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:4px}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 
@@ -148,7 +148,7 @@
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">En resumen</span>
+  <span class="kicker chip">Para qué sirve este kit</span>
   <p>radar-pautas es un script (un pequeño programa que ejecutas en la terminal) que lee de una vez unos 20 sitios de noticias sobre inteligencia artificial y los proyectos que más estrellas ganaron en GitHub durante la semana. Luego, muestra los 6 temas más relevantes de las últimas 24 horas. Está pensado para quienes crean contenido y necesitan elegir rápido el tema del día. Reúne las noticias repetidas de varios sitios, les asigna una puntuación, verifica que el enlace abra y, si lo pides, sugiere un titular, un gancho y un formato en portugués. Solo necesitas Python 3; GitHub CLI y Claude Code son opcionales.</p>
 </div></section><section id="video" data-gv-secao><div class="wrap"><p style="font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--amb,var(--fill,#FACC15));margin:0 0 6px">Videos</p><h2>Mira el proyecto en video</h2>
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
@@ -189,6 +189,54 @@
     <div class="card"><h3>La puntuación</h3><p>Cada sitio adicional que habla del tema suma 3 puntos; la noticia más reciente obtiene hasta 2; una fuente oficial (la empresa que hizo el lanzamiento) suma 1,5; mencionar una empresa o producto conocido suma 0,8; los repositorios de GitHub suman hasta 1,5 según sus estrellas. El total se multiplica por el peso de la fuente, definido en <code>fontes.json</code>.</p></div>
     <div class="card"><h3>Variedad</h3><p>Como máximo, 2 temas de la misma empresa y 2 que vengan solo del mismo sitio. Así la lista no termina con «6 noticias de OpenAI».</p></div>
   </div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">Cuánto cuesta</span>
+<h2>Qué es gratis y qué gasta IA</h2>
+<p class="sub">La guía y el kit son gratuitos, y el radar básico se ejecuta sin IA y sin clave de API. Solo las sugerencias de titular y gancho, que son opcionales, requieren una suscripción que incluya Claude Code y consumen el límite del plan. Consulta el precio en el sitio oficial.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Solo con la opción --angulos: Claude Code sugiere titular, por qué importa, gancho, formato y palabra. Es una solicitud por ejecución, con todos los temas juntos.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sin IA</h3><p>Python lee los sitios, reúne las noticias repetidas, asigna la puntuación, verifica los enlaces y guarda la página con los temas. Nada de esto consume IA.</p></div>
+<div class="cu-c"><h3>🔌 Servicio externo</h3><p>Lee páginas públicas de noticias, sin clave. La búsqueda en GitHub es opcional y usa tu cuenta mediante el programa gh. El kit no usa ninguna API de pago.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quién lo hace</th><th>Qué gasta</th><th>Dónde se cambia el modelo</th></tr>
+<tr><td data-l="Etapa">Leer las noticias de los sitios</td><td data-l="Quién lo hace">⚙️ programa</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Buscar proyectos en tendencia en GitHub (opcional)</td><td data-l="Quién lo hace">🔌 GitHub, mediante gh</td><td data-l="Qué gasta">gratis</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Reunir las repetidas, asignar la puntuación y verificar los enlaces</td><td data-l="Quién lo hace">⚙️ programa</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Sugerir titular, gancho y formato (opcional, con --angulos)</td><td data-l="Quién lo hace">🧠 Claude Code</td><td data-l="Qué gasta">límite de tu plan</td><td data-l="Dónde se cambia el modelo">modelo predeterminado de tu Claude Code (el código no elige)</td></tr>
+<tr><td data-l="Etapa">Elegir los temas que se convierten en contenido</td><td data-l="Quién lo hace">🙋 tú</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+</table></div>
+<p class="cu-n">La programación diaria viene desactivada; si la activas, se ejecuta con --angulos y consume un poco del límite del plan cada día.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">Qué incluye el kit</span>
+<h2>Todo lo que recibes, en una lista</h2>
+<p class="sub">Este kit te ayuda a decidir rápido el tema del día: reúne las noticias de inteligencia artificial y muestra los temas más relevantes, con el enlace de la fuente. Para eso, recibes todo lo que está en la lista de abajo. Viene en una sola carpeta y se ejecuta en tu computadora con Python 3, sin clave de API; GitHub CLI y Claude Code son opcionales.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué hace el radar</h3>
+<ul class="lista sim">
+<li><div><strong>Lector de noticias</strong><span>lee de una vez 20 fuentes públicas y separa lo que salió en las últimas 24 horas, o en el período que elijas.</span></div></li>
+<li><div><strong>Proyectos en tendencia en GitHub</strong><span>busca proyectos de IA creados en los últimos 7 días que ya tienen 300 estrellas o más. Necesita GitHub CLI.</span></div></li>
+<li><div><strong>Agrupador con puntuación</strong><span>reúne títulos parecidos en un solo tema y asigna una puntuación según la cantidad de fuentes, la novedad y el origen oficial.</span></div></li>
+<li><div><strong>Verificación de enlaces</strong><span>prueba el enlace de cada tema en el momento y deja fuera el que no tiene ningún enlace que abra.</span></div></li>
+<li><div><strong>Sugerencia de enfoque</strong><span>sugiere un titular, un gancho (frase de apertura) y un formato en portugués, si lo pides. Usa Claude Code.</span></div></li>
+<li><div><strong>Informe del día</strong><span>guarda los temas en una página para abrir en el navegador, en un texto y en un archivo de datos.</span></div></li>
+<li><div><strong>Aviso de tema repetido</strong><span>avisa si el tema se parece a algo de tu lista de producciones, cuando existe en la ubicación que el programa espera.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué viene incluido</h3>
+<ul class="lista sim">
+<li><div><strong>Lista de fuentes</strong><span>guarda los sitios leídos, el peso de cada uno en la puntuación y las palabras que filtran lo que es IA. Se puede editar.</span></div></li>
+<li><div><strong>Instrucciones para tu IA</strong><span>le enseña a Claude Code a ejecutar el radar, leer las puntuaciones y preguntarte qué temas quieres producir.</span></div></li>
+<li><div><strong>Programación diaria</strong><span>ejecuta el radar todos los días a las 7:30 en una computadora con Linux. Viene desactivada; la activas si quieres.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="pre"><div class="wrap">

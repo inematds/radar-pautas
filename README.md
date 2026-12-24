@@ -31,6 +31,34 @@ Abra `~/projetos/output/radar-pautas/<data>/radar.html` no navegador.
 | `--sem-github` | sem os repositórios em alta |
 | `--dry` | só imprime |
 
+## Quanto custa
+
+O guia e o kit são gratuitos, e o radar básico roda sem IA e sem chave de API. Só as sugestões de manchete e gancho, que são opcionais, pedem uma assinatura que inclua o Claude Code e gastam o limite do plano. Confira o preço no site oficial.
+
+- **🧠 IA:** Só com a opção --angulos: o Claude Code sugere manchete, por que importa, gancho, formato e palavra. É um pedido por rodada, com todas as pautas juntas.
+- **⚙️ Programa, sem IA:** O Python lê os sites, junta notícias repetidas, dá a nota, confere os links e grava a página com as pautas. Nada disso gasta IA.
+- **🔌 Serviço externo:** Lê páginas públicas de notícias, sem chave. A busca no GitHub é opcional e usa sua conta pelo programa gh. O kit não usa API paga.
+
+## O que vem no kit
+
+Este kit serve para você decidir rápido o assunto do dia: ele reúne as notícias de inteligência artificial e mostra as pautas mais quentes, com o link da fonte. Para isso, você recebe:
+
+**O que o radar faz**
+
+- **[Leitor de notícias](radar.py)**: lê de uma vez 20 fontes públicas e separa o que saiu nas últimas 24 horas, ou no período que você escolher.
+- **[Projetos em alta no GitHub](radar.py)**: busca projetos de IA criados nos últimos 7 dias que já têm 300 estrelas ou mais. Precisa do GitHub CLI.
+- **[Agrupador com nota](radar.py)**: junta títulos parecidos num só assunto e dá nota por número de fontes, novidade e origem oficial.
+- **[Conferência de links](radar.py)**: testa o link de cada pauta na hora e deixa de fora a que não tem nenhum link abrindo.
+- **[Sugestão de ângulo](radar.py)**: sugere manchete, gancho (frase de abertura) e formato em português, se você pedir. Usa o Claude Code.
+- **[Relatório do dia](radar.py)**: grava as pautas numa página para abrir no navegador, num texto e num arquivo de dados.
+- **[Aviso de tema repetido](radar.py)**: avisa se a pauta lembra algo da sua lista de produções, quando ela existe no local que o programa espera.
+
+**O que vem junto**
+
+- **[Lista de fontes](fontes.json)**: guarda os sites lidos, o peso de cada um na nota e as palavras que filtram o que é IA. Dá para editar.
+- **[Instruções para a sua IA](SKILL.md)**: ensina o Claude Code a rodar o radar, ler as notas e perguntar quais pautas você quer produzir.
+- **[Agendamento diário](systemd)**: roda o radar todo dia às 7h30 em computador com Linux. Vem desligado; você liga se quiser.
+
 ## O processo, do início ao fim
 
 🧠 sessão com o Nei · ⚙️ script/timer · 🤖 `claude -p` (assinatura)
